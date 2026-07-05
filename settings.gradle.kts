@@ -18,4 +18,5 @@ rootProject.name = "profanity-detector"
 
 include(":profanitydetector")
 include(":nsfw-detector")
+include(":nsfw-sample")
 include(":sample")
