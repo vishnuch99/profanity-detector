@@ -83,7 +83,7 @@ internal class HashedNGramScorer(
         // ICU-backed java.util.regex rejects the (?U) inline flag at
         // runtime (it only works on desktop JVM), which is exactly why this
         // shipped past the JVM unit tests and only crashed on-device.
-        private fun tokenize(text: String): List<String> =
+        internal fun tokenize(text: String): List<String> =
             text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
 
         internal fun fnv1a32(s: String): UInt {

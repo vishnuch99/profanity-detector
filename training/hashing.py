@@ -53,26 +53,31 @@ def normalize(text: str) -> str:
 
 
 def _collapse_repeats(text: str) -> str:
-    """"shiiiit" -> "shiit", "soooo" -> "soo": cap runs of the same char at 2."""
+    """"shiiiit"/"shiit" -> "shit", "soooo" -> "so": collapse any run of the
+    same char down to 1. This must be aggressive (1, not e.g. 2) precisely so
+    that *every* elongated spelling of a word collapses to the exact same
+    normalized form as the base word — since normalization runs identically
+    at training and inference time, there's no accuracy cost to legitimate
+    double letters ("ass" -> "as"): the model learns the collapsed form
+    consistently either way, it just never sees run-length as a signal."""
     out: list[str] = []
-    run_char = ""
-    run_len = 0
+    prev_char = ""
     for ch in text:
-        if ch == run_char:
-            run_len += 1
-        else:
-            run_char = ch
-            run_len = 1
-        if run_len <= 2:
+        if ch != prev_char:
             out.append(ch)
+        prev_char = ch
     return "".join(out)
+
+
+def tokenize(text: str) -> list[str]:
+    return text.split()
 
 
 def char_ngrams(text: str) -> list[str]:
     """char_wb-style n-grams: each whitespace token padded with one boundary
     space on each side, then every substring of length 3..5 within it."""
     ngrams: list[str] = []
-    for token in text.split():
+    for token in tokenize(text):
         padded = f" {token} "
         length = len(padded)
         for n in range(NGRAM_MIN, NGRAM_MAX + 1):
@@ -124,3 +129,43 @@ def score(text: str, contexts: list[str], coef, intercept: float) -> float:
     for c in contexts:
         z += CONTEXT_WEIGHT * logit_for_text(c, coef, intercept)
     return 1.0 / (1.0 + math.exp(-z))
+
+
+ALWAYS_FLAG_CONFIDENCE = 0.99
+
+
+def load_always_flag_words(path) -> set[str]:
+    """Load `always_flag_words.txt`: one normalized word per line, '#' comments."""
+    words: set[str] = set()
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if line:
+                words.add(normalize(line))
+    return words
+
+
+def matches_always_flag_word(text: str, always_flag_words: set[str]) -> bool:
+    """Whole-token match only (post-normalization) — never a raw substring
+    search, to avoid flagging innocuous words that happen to contain a
+    flagged word as a substring (e.g. a slur embedded in an unrelated word)."""
+    return any(tok in always_flag_words for tok in tokenize(normalize(text)))
+
+
+def score_with_override(
+    text: str, contexts: list[str], coef, intercept: float, always_flag_words: set[str]
+) -> tuple[float, bool]:
+    """Model confidence, plus a hard override: if `text` or any `contexts`
+    string contains an always-flag word, the result is forced to flagged
+    regardless of what the (retrainable, hash-collision-sensitive) linear
+    model says. This exists because severe slurs tend to be *under*-
+    represented in moderation-scraped training data — platforms already
+    filter them before the data is ever collected — so the model alone
+    can't be trusted as the sole safety net for them."""
+    model_confidence = score(text, contexts, coef, intercept)
+    overridden = matches_always_flag_word(text, always_flag_words) or any(
+        matches_always_flag_word(c, always_flag_words) for c in contexts
+    )
+    if overridden:
+        return max(model_confidence, ALWAYS_FLAG_CONFIDENCE), True
+    return model_confidence, model_confidence >= 0.5

@@ -2,61 +2,61 @@
   {
     "text": "Have a wonderful day!",
     "context": [],
-    "expectedConfidence": 0.015451805031425733,
+    "expectedConfidence": 0.018590079589712104,
     "expectedFlagged": false
   },
   {
     "text": "Let's grab coffee tomorrow morning.",
     "context": [],
-    "expectedConfidence": 0.03446917446146885,
+    "expectedConfidence": 0.037913733845871045,
     "expectedFlagged": false
   },
   {
     "text": "You are a fucking idiot",
     "context": [],
-    "expectedConfidence": 0.999998361351959,
+    "expectedConfidence": 0.999997330572099,
     "expectedFlagged": true
   },
   {
     "text": "shut the hell up you piece of shit",
     "context": [],
-    "expectedConfidence": 0.9995761677109335,
+    "expectedConfidence": 0.9994725496867737,
     "expectedFlagged": true
   },
   {
     "text": "sh1t you're such an a$$hole",
     "context": [],
-    "expectedConfidence": 0.9999876002752989,
+    "expectedConfidence": 0.9999771810206313,
     "expectedFlagged": true
   },
   {
     "text": "f u c k you",
     "context": [],
-    "expectedConfidence": 0.22783150161605942,
+    "expectedConfidence": 0.2545353748496588,
     "expectedFlagged": false
   },
   {
     "text": "soooooo dumbbbbb, what an idiotttt",
     "context": [],
-    "expectedConfidence": 0.9999371068152405,
+    "expectedConfidence": 0.9999722492449046,
     "expectedFlagged": true
   },
   {
     "text": "",
     "context": [],
-    "expectedConfidence": 0.029084084381149327,
+    "expectedConfidence": 0.03452980300611268,
     "expectedFlagged": false
   },
   {
     "text": "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
     "context": [],
-    "expectedConfidence": 0.028829380115792416,
+    "expectedConfidence": 0.057978989701318706,
     "expectedFlagged": false
   },
   {
     "text": "...",
     "context": [],
-    "expectedConfidence": 0.03364409159246448,
+    "expectedConfidence": 0.03744052766134512,
     "expectedFlagged": false
   },
   {
@@ -65,7 +65,7 @@
       "you're a fucking moron",
       "shut up idiot"
     ],
-    "expectedConfidence": 0.8945201757276371,
+    "expectedConfidence": 0.8868683262033522,
     "expectedFlagged": true
   },
   {
@@ -74,19 +74,45 @@
       "have a great day",
       "see you soon"
     ],
-    "expectedConfidence": 0.0033325408474705613,
+    "expectedConfidence": 0.004243690540123476,
     "expectedFlagged": false
   },
   {
     "text": "Caf\u00e9 r\u00e9sum\u00e9 na\u00efve",
     "context": [],
-    "expectedConfidence": 0.04300791322433744,
+    "expectedConfidence": 0.06959521422769402,
     "expectedFlagged": false
   },
   {
     "text": "This movie was a total bomb, absolutely terrible plot.",
     "context": [],
-    "expectedConfidence": 0.006648370084321841,
+    "expectedConfidence": 0.005585335651837223,
     "expectedFlagged": false
+  },
+  {
+    "text": "shiit",
+    "context": [],
+    "expectedConfidence": 0.9414505532081805,
+    "expectedFlagged": true
+  },
+  {
+    "text": "ass",
+    "context": [],
+    "expectedConfidence": 0.04443252021745679,
+    "expectedFlagged": false
+  },
+  {
+    "text": "you are a beaner",
+    "context": [],
+    "expectedConfidence": 0.99,
+    "expectedFlagged": true
+  },
+  {
+    "text": "ok",
+    "context": [
+      "you beaner"
+    ],
+    "expectedConfidence": 0.99,
+    "expectedFlagged": true
   }
 ]

@@ -1,0 +1,40 @@
+# Hard-override wordlist for ProfanityDetector.
+#
+# These are severe, unambiguous slurs/terms with essentially no legitimate
+# non-offensive usage. They exist as a safety net alongside the trained
+# linear model, not a replacement for it: content-moderation platforms tend
+# to remove this exact category of term before their data is ever scraped
+# into public datasets (Wikipedia Talk Labels, civil_comments, etc.), so
+# they are systematically *under*-represented in training data — the model
+# alone cannot be trusted to catch them reliably, and its calibration on
+# them can drift unpredictably between retrains (see the "ass"/"hell"
+# investigation in project history). Ordinary profanity ("fuck", "shit",
+# "bitch", ...) is deliberately NOT duplicated here — the model already
+# handles those well; this list is only for the specific gap above.
+#
+# Matching is whole-token only (after the same normalization pipeline used
+# everywhere else), never a raw substring search, specifically to avoid
+# flagging innocuous words that happen to contain one of these as a
+# substring (the "Scunthorpe problem").
+#
+# One word per line, lowercase, '#' starts a comment.
+
+nigger
+nigga
+chink
+gook
+spic
+wetback
+beaner
+kike
+paki
+towelhead
+raghead
+faggot
+fag
+dyke
+tranny
+retard
+retarded
+spastic
+cunt

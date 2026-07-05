@@ -64,11 +64,17 @@ def vectorize(texts: list[str]) -> sp.csr_matrix:
     )
 
 
+HASHING_MODULE_PATH = Path(__file__).parent / "hashing.py"
+
+
 def load_or_vectorize() -> tuple[sp.csr_matrix, np.ndarray]:
     if (
         CACHE_X_PATH.exists()
         and CACHE_Y_PATH.exists()
         and CACHE_X_PATH.stat().st_mtime > DATA_PATH.stat().st_mtime
+        # also invalidate if the feature-extraction logic itself changed —
+        # otherwise a hashing.py edit silently trains on stale features.
+        and CACHE_X_PATH.stat().st_mtime > HASHING_MODULE_PATH.stat().st_mtime
     ):
         print(f"Loading cached vectorized features from {CACHE_X_PATH}...")
         return sp.load_npz(CACHE_X_PATH), np.load(CACHE_Y_PATH)

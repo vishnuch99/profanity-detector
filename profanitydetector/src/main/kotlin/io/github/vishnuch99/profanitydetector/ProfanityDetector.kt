@@ -5,7 +5,9 @@ import android.content.Context
 /**
  * On-device profanity/toxicity detection for Android — no TensorFlow Lite,
  * no ONNX, no native runtime. A small hashed char-n-gram linear model is
- * bundled as a resource and scored with plain Kotlin arithmetic.
+ * bundled as a resource and scored with plain Kotlin arithmetic, backed by
+ * a curated hard-override wordlist for severe slurs the model alone can't
+ * be trusted to catch reliably (see [CuratedWordlist]).
  *
  * Create once (loading the bundled model is the only real cost) and reuse
  * the instance:
@@ -21,6 +23,7 @@ import android.content.Context
  */
 class ProfanityDetector private constructor(
     private val scorer: HashedNGramScorer,
+    private val curatedWordlist: CuratedWordlist,
 ) {
     /**
      * @param text the string to check.
@@ -30,15 +33,27 @@ class ProfanityDetector private constructor(
      */
     fun isProfane(text: String, context: List<String> = emptyList()): ModerationResult {
         val confidence = scorer.score(text, context)
-        return ModerationResult(isFlagged = confidence >= FLAG_THRESHOLD, confidence = confidence)
+        val overridden = curatedWordlist.matches(text) || context.any { curatedWordlist.matches(it) }
+        return if (overridden) {
+            ModerationResult(isFlagged = true, confidence = maxOf(confidence, ALWAYS_FLAG_CONFIDENCE))
+        } else {
+            ModerationResult(isFlagged = confidence >= FLAG_THRESHOLD, confidence = confidence)
+        }
     }
 
     companion object {
         private const val FLAG_THRESHOLD = 0.5f
+        private const val ALWAYS_FLAG_CONFIDENCE = 0.99f
 
-        fun create(context: Context): ProfanityDetector {
+        /**
+         * @param additionalFlaggedWords extra words to treat the same as the
+         *   bundled curated list (e.g. app-specific slurs/transliterations)
+         *   — merged in, not a replacement for the bundled list.
+         */
+        fun create(context: Context, additionalFlaggedWords: Set<String> = emptySet()): ProfanityDetector {
             val model = ModelAsset.loadFromRawResource(context)
-            return ProfanityDetector(HashedNGramScorer(model.weights, model.intercept))
+            val wordlist = CuratedWordlist.loadFromRawResource(context, additionalFlaggedWords)
+            return ProfanityDetector(HashedNGramScorer(model.weights, model.intercept), wordlist)
         }
     }
 }

@@ -51,17 +51,21 @@ internal object TextNormalizer {
         return out.toString()
     }
 
-    /** "shiiiit" -> "shiit", "soooo" -> "soo": cap runs of the same code point at 2. */
+    /**
+     * "shiiiit"/"shiit" -> "shit", "soooo" -> "so": collapse any run of the
+     * same code point down to 1. Deliberately aggressive (1, not e.g. 2) so
+     * every elongated spelling of a word collapses to the same normalized
+     * form as the base word — see `hashing.py::_collapse_repeats` for why
+     * this costs nothing on legitimate double letters like "ass".
+     */
     private fun collapseRepeats(codePoints: IntArray): String {
         val out = StringBuilder(codePoints.size)
-        var runCp = -1
-        var runLen = 0
+        var prevCp = -1
         for (cp in codePoints) {
-            runLen = if (cp == runCp) runLen + 1 else 1
-            runCp = cp
-            if (runLen <= 2) {
+            if (cp != prevCp) {
                 out.appendCodePoint(cp)
             }
+            prevCp = cp
         }
         return out.toString()
     }
