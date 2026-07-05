@@ -83,7 +83,11 @@ dependencyResolutionManagement {
 ```kotlin
 // module build.gradle.kts
 dependencies {
-    implementation("com.github.vishnuch99:profanity-detector:<version>")
+    // note the repo name repeated in the group id — this is a multi-module
+    // repo (the library module is ":profanitydetector", separate from the
+    // ":sample" app module), and that's how JitPack namespaces individual
+    // modules: com.github.<user>.<repo>:<module>:<tag>
+    implementation("com.github.vishnuch99.profanity-detector:profanitydetector:<version>")
 }
 ```
 
