@@ -56,6 +56,9 @@ deliberately left to the model's judgment rather than hardcoded.
 ```kotlin
 // merge in app-specific terms (e.g. transliterated slurs) alongside the bundled list
 val detector = ProfanityDetector.create(context, additionalFlaggedWords = setOf("chutiya"))
+
+// see exactly what's active (bundled + additions) before deciding what else to add
+detector.flaggedWords
 ```
 
 ## Size

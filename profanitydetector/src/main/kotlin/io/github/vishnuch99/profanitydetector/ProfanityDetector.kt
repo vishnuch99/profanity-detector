@@ -26,6 +26,15 @@ class ProfanityDetector private constructor(
     private val curatedWordlist: CuratedWordlist,
 ) {
     /**
+     * The full set of always-flagged words currently in effect — the
+     * bundled curated list plus whatever was passed as
+     * [Companion.create]'s `additionalFlaggedWords`, after normalization.
+     * Inspect this instead of hardcoding assumptions about what's already
+     * covered before adding your own words.
+     */
+    val flaggedWords: Set<String> get() = curatedWordlist.words
+
+    /**
      * @param text the string to check.
      * @param context optional earlier messages providing conversational
      *   context; each contributes to the score at reduced weight relative
@@ -46,9 +55,14 @@ class ProfanityDetector private constructor(
         private const val ALWAYS_FLAG_CONFIDENCE = 0.99f
 
         /**
-         * @param additionalFlaggedWords extra words to treat the same as the
-         *   bundled curated list (e.g. app-specific slurs/transliterations)
-         *   — merged in, not a replacement for the bundled list.
+         * @param additionalFlaggedWords extra words to always-flag alongside
+         *   the bundled curated list (e.g. app-specific slurs or
+         *   transliterations the bundled list doesn't cover) — merged in,
+         *   not a replacement for it. Check [ProfanityDetector.flaggedWords]
+         *   on the returned instance, or `always_flag_words.txt` in the
+         *   repo, to see what's already bundled before adding your own —
+         *   ordinary profanity ("fuck", "shit", "bitch", ...) is deliberately
+         *   left to the trained model rather than hardcoded here.
          */
         fun create(context: Context, additionalFlaggedWords: Set<String> = emptySet()): ProfanityDetector {
             val model = ModelAsset.loadFromRawResource(context)

@@ -20,10 +20,14 @@ import java.io.BufferedReader
  */
 internal class CuratedWordlist(words: Set<String>) {
 
-    private val normalizedWords: Set<String> = words.mapTo(HashSet()) { TextNormalizer.normalize(it) }
+    /** Normalized, deduplicated view of the active list (bundled + any
+     * app-supplied additions) — exposed so consumers can inspect exactly
+     * what's being checked instead of relying on a comment that could drift
+     * out of sync with `always_flag_words.txt`. */
+    val words: Set<String> = words.mapTo(HashSet()) { TextNormalizer.normalize(it) }
 
     fun matches(text: String): Boolean =
-        HashedNGramScorer.tokenize(TextNormalizer.normalize(text)).any { it in normalizedWords }
+        HashedNGramScorer.tokenize(TextNormalizer.normalize(text)).any { it in words }
 
     companion object {
         fun loadFromRawResource(context: Context, additionalWords: Set<String>): CuratedWordlist {
