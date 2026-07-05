@@ -1,0 +1,92 @@
+[
+  {
+    "text": "Have a wonderful day!",
+    "context": [],
+    "expectedConfidence": 0.015451805031425733,
+    "expectedFlagged": false
+  },
+  {
+    "text": "Let's grab coffee tomorrow morning.",
+    "context": [],
+    "expectedConfidence": 0.03446917446146885,
+    "expectedFlagged": false
+  },
+  {
+    "text": "You are a fucking idiot",
+    "context": [],
+    "expectedConfidence": 0.999998361351959,
+    "expectedFlagged": true
+  },
+  {
+    "text": "shut the hell up you piece of shit",
+    "context": [],
+    "expectedConfidence": 0.9995761677109335,
+    "expectedFlagged": true
+  },
+  {
+    "text": "sh1t you're such an a$$hole",
+    "context": [],
+    "expectedConfidence": 0.9999876002752989,
+    "expectedFlagged": true
+  },
+  {
+    "text": "f u c k you",
+    "context": [],
+    "expectedConfidence": 0.22783150161605942,
+    "expectedFlagged": false
+  },
+  {
+    "text": "soooooo dumbbbbb, what an idiotttt",
+    "context": [],
+    "expectedConfidence": 0.9999371068152405,
+    "expectedFlagged": true
+  },
+  {
+    "text": "",
+    "context": [],
+    "expectedConfidence": 0.029084084381149327,
+    "expectedFlagged": false
+  },
+  {
+    "text": "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+    "context": [],
+    "expectedConfidence": 0.028829380115792416,
+    "expectedFlagged": false
+  },
+  {
+    "text": "...",
+    "context": [],
+    "expectedConfidence": 0.03364409159246448,
+    "expectedFlagged": false
+  },
+  {
+    "text": "ok",
+    "context": [
+      "you're a fucking moron",
+      "shut up idiot"
+    ],
+    "expectedConfidence": 0.8945201757276371,
+    "expectedFlagged": true
+  },
+  {
+    "text": "ok",
+    "context": [
+      "have a great day",
+      "see you soon"
+    ],
+    "expectedConfidence": 0.0033325408474705613,
+    "expectedFlagged": false
+  },
+  {
+    "text": "Caf\u00e9 r\u00e9sum\u00e9 na\u00efve",
+    "context": [],
+    "expectedConfidence": 0.04300791322433744,
+    "expectedFlagged": false
+  },
+  {
+    "text": "This movie was a total bomb, absolutely terrible plot.",
+    "context": [],
+    "expectedConfidence": 0.006648370084321841,
+    "expectedFlagged": false
+  }
+]

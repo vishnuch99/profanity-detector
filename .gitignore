@@ -1,0 +1,21 @@
+*.iml
+.gradle/
+.claude/
+.kotlin/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/*/build
+
+# Training pipeline: regenerable, large, not committed
+/training/data/
+/training/artifacts/
+/training/venv/
+/training/.venv/
+__pycache__/
+*.pyc
