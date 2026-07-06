@@ -83,13 +83,15 @@ dependencyResolutionManagement {
 ```kotlin
 // module build.gradle.kts
 dependencies {
-    // note the repo name repeated in the group id — this is a multi-module
-    // repo (the library module is ":profanitydetector", separate from the
-    // ":sample" app module), and that's how JitPack namespaces individual
-    // modules: com.github.<user>.<repo>:<module>:<tag>
-    implementation("com.github.vishnuch99.profanity-detector:profanitydetector:<version>")
+    implementation("com.github.vishnuch99:profanity-detector:<version>")
 }
 ```
+
+(Verified against the actual JitPack build output for this coordinate — JitPack's
+multi-module namespacing, `com.github.<user>.<repo>:<module>:<tag>`, only kicks
+in when more than one module in the repo publishes something. Only
+`:profanitydetector` does here, so it collapses to the simple repo-level
+coordinate above.)
 
 (Maven Central publishing is planned — see the repo issues for status.)
 
